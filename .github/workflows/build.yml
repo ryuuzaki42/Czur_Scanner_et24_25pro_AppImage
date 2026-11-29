@@ -67,12 +67,6 @@ jobs:
               mv tmp/opt/ ./
               rmdir tmp/
 
-              # Added libcrypt - Fedora
-              find /lib/ | grep -i -E "libcrypt.so|libdbus-1.so|libfreetype.so" 2>/dev/null
-              cp /lib/x86_64-linux-gnu/libcrypt.so* opt/apps/scanner/
-              cp /lib/x86_64-linux-gnu/libdbus-1.so* opt/apps/scanner/
-              cp /lib/x86_64-linux-gnu/libfreetype.so* opt/apps/scanner/
-
               # Copy shortcut
               cp usr/share/applications/scanner.desktop Czur_Scanner_et24_25pro.desktop 
 
@@ -95,6 +89,26 @@ jobs:
               fileName=$(ls Czur_Scanner_et24_25pro*.AppImage)
               echo "fileName: $fileName"
               md5sum "$fileName" > "${fileName}.md5"
+              pwd; ls -lah
+
+              # ---- Fedora version
+              # Added libcrypt - Fedora
+              find /lib/ | grep -i -E "libcrypt.so|libdbus-1.so|libfreetype.so" 2>/dev/null
+              cp /lib/x86_64-linux-gnu/libcrypt.so* opt/apps/scanner/
+              cp /lib/x86_64-linux-gnu/libdbus-1.so* opt/apps/scanner/
+              cp /lib/x86_64-linux-gnu/libfreetype.so* opt/apps/scanner/
+
+              # Add xrdb https://fedora.pkgs.org/43/fedora-x86_64/xrdb-1.2.2-6.fc43.x86_64.rpm.html
+              wget https://mirror.de.leaseweb.net/fedora/releases/43/Everything/x86_64/os/Packages/x/xrdb-1.2.2-6.fc43.x86_64.rpm
+              sudo apt install rpm2cpio
+              rpm2cpio xrdb-1.2.2-6.fc43.x86_64.rpm | cpio -idmv
+              cp -r usr/ Czur_Scanner_et24_25pro_AppImage/
+
+              # Added export path of xrdb
+              sed -i '7i export PATH="$PATH:$HERE/usr/bin/"\n' AppRun
+
+              pwd; ls -lah
+              ARCH=x86_64 VERSION="Fedora_${version}-1_JB" ./appimagetool-x86_64.AppImage Czur_Scanner_et24_25pro_AppImage/
               pwd; ls -lah
 
           - uses: xresloader/upload-to-github-release@v1
