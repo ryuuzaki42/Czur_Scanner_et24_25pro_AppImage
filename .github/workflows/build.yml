@@ -71,7 +71,7 @@ jobs:
               cp usr/share/applications/scanner.desktop Czur_Scanner_et24_25pro.desktop 
 
               # Change name to Czur_Scanner_et24_25pro
-              sed -i 's/Name=CzurScanner/Name=Czur_Scanner_et24_25pro_AppImage/' Czur_Scanner_et24_25pro.desktop
+              sed -i 's/Name=CzurScanner/Name=Czur_Scanner_et24_25pro/' Czur_Scanner_et24_25pro.desktop
 
               # Change icon to Czur_Scanner_et24_25pro
               sed -i 's/Icon=\/opt\/apps\/scanner\/ico\/CzurScanner.ico/Icon=Czur_Scanner_et24_25pro/' Czur_Scanner_et24_25pro.desktop 
@@ -109,6 +109,11 @@ jobs:
 
               pwd; ls -lah
               ARCH=x86_64 VERSION="Fedora_${version}-1_JB" ./appimagetool-x86_64.AppImage Czur_Scanner_et24_25pro_AppImage/
+              pwd; ls -lah
+
+              fileName=$(ls Czur_Scanner_et24_25pro-Fedora*.AppImage)
+              echo "fileName: $fileName"
+              md5sum "$fileName" > "${fileName}.md5"
               pwd; ls -lah
 
           - uses: xresloader/upload-to-github-release@v1
